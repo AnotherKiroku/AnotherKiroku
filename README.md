@@ -1,28 +1,16 @@
-# Daymark — flexible daily-hours tracker
+# Daymark
+A static daily effort tracker, without fixed time slots.
 
-A lightweight task tracker designed around **daily effort targets, not a timetable**. It is a static website and works on GitHub Pages without a backend, build step, or dependencies.
+## Deploy
+Upload index.html, settings.html, styles.css and app.js to your existing GitHub Pages folder. Use the same URL and browser to retain existing local data. No build or backend is required.
 
-## Features
-- Add and remove tasks on the separate Settings page.
-- Set a daily target for each task in half-hour increments.
-- Log hours with `+` and `−` buttons (each click changes the total by 0.5 hours).
-- Track overall daily hours, task-level progress, and how many targets you've met.
-- Extra hours are allowed; progress bars cap at 100%, but the hour count continues.
-- Task list and daily logs persist in this browser using `localStorage`.
-- Export a JSON backup from Settings.
+## Use
+- Settings: create categories, optionally upload a transparent PNG (up to 5 MB, resized to 96×96), rename categories, replace or remove icons.
+- Add tasks, edit task names, targets and categories, or delete tasks. Deleting a category preserves tasks and their history as Uncategorized. Deleting a task permanently removes its logs after confirmation.
+- Dashboard: hover over the small left-edge notch or click/tap it to open the vertical drawer. All tasks appears first; select a category to filter the dashboard. Escape or clicking outside closes the drawer.
+- Each plus/minus click logs 30 minutes. Actual hours can exceed targets. Overall completion credits each task only up to its own target; extra hours do not offset unfinished tasks.
+- Daily values follow your local calendar date; previous logs are retained.
+- Export/restore JSON backups in Settings. Restoring replaces current data after confirmation.
 
-## Publish on GitHub Pages
-1. Create a GitHub repository, for example `daymark`.
-2. Upload `index.html`, `settings.html`, `styles.css`, `app.js`, and this README to the repository's root.
-3. Open **Settings → Pages** in the repository.
-4. Under Build and deployment, select **Deploy from a branch**, choose `main` and `/(root)`, then Save.
-5. Wait for GitHub Pages to publish. The site URL will be shown in that Pages section.
-
-## Important data note
-This version saves data in the browser that you use to access the site. It does **not** sync between devices or browsers, and clearing browser site data can erase your tracker. Use **Export backup** periodically if the history matters to you.
-
-## Daily behaviour
-Hours are recorded against the current local calendar date. The dashboard starts a new daily count automatically when the date changes, while previous dates remain in local storage. Targets are per-task daily targets. Hours can exceed a target (for example, `5 / 4`).
-
-## Local preview
-Open `index.html` in a browser. Since there is no server-side functionality, the core app works as a static site.
+## Storage
+Data and icons are stored in localStorage on this browser. Existing Daymark v1 data is compatible. Automatic cross-device synchronization is not included; export and restore can manually transfer data. Do not clear browser site data without a backup.
